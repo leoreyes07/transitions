@@ -3,8 +3,14 @@ html {
 }
 
 body {
-    font-family: 'Montserrat, sans-serif';
+    font-family: 'Montserrat', sans-serif;
     font-size: 1.6rem;
+
+    min-height: 100vh;
+
+    background: linear-gradient(135deg, #667eea, #764ba2);
+
+    background-attachment: fixed;
 }
 
 .layout {
@@ -24,6 +30,7 @@ body {
     position: relative;
     width: 50rem;
     height: 50rem;
+    overflow: hidden;
     cursor: pointer;
     border-radius: 0.5rem;
 }
@@ -33,13 +40,65 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+
+    transition: all 0.3s linear;
 }
 
 .article__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    text-align: center;
+    background-color: #18A3A6;
+    margin-top: 0;
+    color: white;
+
+    transform: translateX(-50rem);
+
+    transition: all 0.3s linear;
+}
+
+.layout__article:hover>.article__overlay {
+    transform: translateX(0);
+}
+
+.artlice__title {
+    margin-bottom: 4rem;
+}
+
+.article__description {
+    font-weight: 500;
+}
+
+.layout__article--second>.article__overlay {
+    background-color: #ED5050;
+    height: 50%;
+
+    position: relative;
+    transform: translateY(50rem);
+}
+
+.layout__article--second:hover>.article__overlay {
+    transform: translateY(25rem);
+}
+
+.layout__article--second:hover>.article__img {
+    transform: translateY(-25rem);
+}
+
+.layout__article--third>.article__overlay {
+    background-color: #18A3A6;
+
+    position: relative;
+    transform: translateX(50rem);
+}
+
+.layout__article--third:hover>.article__overlay {
+    transform: translateX(0)
 }
